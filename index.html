@@ -1,260 +1,332 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Integrating AI & ICT into Classroom | Akmeşe Ortaokulu</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrating AI &amp; ICT into Classroom | Akmeşe Ortaokulu</title>
+<style>
+  :root{
+    --ink:#1b2a2e;
+    --paper:#f6f4ee;
+    --line:#d8d2c2;
+    --accent:#2f6f5e;
+    --accent-2:#c15b3c;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 5%;
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:50;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;}
+  .brand img{height:46px;width:46px;object-fit:cover;border-radius:50%;border:2px solid var(--accent);}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;flex-wrap:wrap;}
+  nav a{color:var(--ink);text-decoration:none;font-size:0.95rem;font-weight:600;}
+  nav a:hover{color:var(--accent);}
+  .lang-toggle{
+    display:flex;border:2px solid var(--accent);border-radius:999px;overflow:hidden;
+  }
+  .lang-toggle button{
+    border:none;background:var(--card);color:var(--accent);
+    padding:6px 16px;font-weight:700;cursor:pointer;font-size:0.85rem;
+    letter-spacing:0.03em;
+  }
+  .lang-toggle button.active{background:var(--accent);color:#fff;}
+
+  .hero{
+    text-align:center;
+    padding:60px 6% 40px;
+    background:linear-gradient(180deg, rgba(47,111,94,0.06), transparent);
+  }
+  .hero .eyebrow{
+    color:var(--accent-2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:0.85rem;
+  }
+  .hero h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.4em 0;}
+  .hero p{max-width:640px;margin:0 auto;color:#3d4a4d;}
+
+  section{padding:50px 6%;max-width:1100px;margin:0 auto;}
+  h2{font-size:1.6rem;border-left:5px solid var(--accent-2);padding-left:14px;margin-bottom:24px;}
+
+  .about-grid{display:grid;grid-template-columns:2fr 1fr;gap:34px;align-items:start;}
+  .about-grid p{margin:0 0 14px;}
+  .stats{display:grid;gap:14px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-weight:700;color:var(--accent);}
+
+  .program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+  .day-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .day-card img{width:100%;height:150px;object-fit:cover;display:block;}
+  .day-card .day-body{padding:16px 18px;}
+  .day-tag{color:var(--accent-2);font-weight:800;font-size:0.8rem;letter-spacing:.05em;}
+  .day-card h3{margin:6px 0 8px;font-size:1.05rem;}
+  .day-card p{margin:0;font-size:0.92rem;color:#3d4a4d;}
+
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+  .photo-grid img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid var(--line);}
+
+  .day-section h3{margin-top:34px;}
+
+  footer{background:#1b2a2e;color:#e8e6dd;padding:44px 6% 24px;margin-top:40px;}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;max-width:1100px;margin:0 auto;}
+  footer h4{color:#fff;margin-bottom:10px;font-size:1rem;}
+  footer a{color:#cfd9d6;}
+  .footer-bottom{text-align:center;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);font-size:0.85rem;color:#9fb0ac;}
+
+  [data-en]{display:none;}
+  html.lang-en [data-tr]{display:none;}
+  html.lang-en [data-en]{display:inline;}
+  html.lang-en [data-en].block{display:block;}
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;
+    align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-overlay img{max-width:92%;max-height:88%;border-radius:6px;}
+  .modal-close{position:absolute;top:20px;right:30px;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none;}
+
+  @media (max-width:700px){
+    .about-grid{grid-template-columns:1fr;}
+    nav ul{gap:14px;}
+  }
+</style>
 </head>
 <body>
 
-    <!-- ÜST MENÜ -->
-    <header class="site-header">
-        <div class="logo-area">
-    <img src="logo/akmese-logo.jpg" alt="Akmeşe Ortaokulu Logo" class="school-logo">
-    <span class="school-name">AKMEŞE ORTAOKULU</span>
-</div>
-            <nav class="main-nav">
-                <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç/kapat">☰</button>
-                <ul class="nav-list" id="navList">
-                    <li><a href="#hakkinda">Hakkında</a></li>
-                    <li><a href="#program">Kurs Programı</a></li>
-                    <li><a href="#galeri">Galeri</a></li>
-                    <li><a href="#etkinlik">5 Günlük Etkinlik</a></li>
-                    <li><a href="#iletisim">İletişim</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<header>
+  <div class="brand">
+    <img src="https://akmeseortaokulu.github.io/logo/akmese-logo.jpg" alt="Akmeşe Ortaokulu Logo">
+    <span>AKMEŞE ORTAOKULU</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#hakkinda"><span data-tr>Hakkında</span><span data-en>About</span></a></li>
+      <li><a href="#program"><span data-tr>Kurs Programı</span><span data-en>Program</span></a></li>
+      <li><a href="#galeri"><span data-tr>Galeri</span><span data-en>Gallery</span></a></li>
+      <li><a href="#etkinlik"><span data-tr>5 Günlük Etkinlik</span><span data-en>5-Day Activity</span></a></li>
+      <li><a href="#iletisim"><span data-tr>İletişim</span><span data-en>Contact</span></a></li>
+    </ul>
+  </nav>
+  <div class="lang-toggle">
+    <button id="btn-tr" class="active" onclick="setLang('tr')">TR</button>
+    <button id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</header>
 
-    <!-- HERO / GİRİŞ ALANI -->
-    <section class="hero">
-    <div class="container">
-        <span class="erasmus-badge">Erasmus+ Okul Eğitimi Akreditasyonu Projesi</span>
-        <h1>Integrating AI & ICT into Classroom</h1>
-        <p class="hero-subtitle">Akmeşe Ortaokulu | Kocaeli Ar-Ge Birimi Sunumu</p>
-    </div>
-</section>
-
-    <!-- HAKKINDA -->
-    <section id="hakkinda" class="section">
-    <div class="container">
-        <h2>Kurs Hakkında</h2>
-        <p>
-            <strong>"Integrating AI & ICT into Classroom"</strong> kursu, Akmeşe Ortaokulu öğretmenlerinin
-            yapay zekâ araçlarını ve bilgi iletişim teknolojilerini (BİT) sınıf ortamına
-            etkin biçimde entegre edebilmelerini hedefleyen 5 günlük yoğun bir eğitim programı olarak
-            gerçekleştirilmiştir.
-        </p>
-        <p>
-            Kurs kapsamında öğretmenler, güncel yapay zekâ araçlarını tanıma ve kullanma becerisi
-            kazanmanın yanı sıra, bu araçları ders planlarına, materyal geliştirme süreçlerine ve
-            sınıf içi etkinliklere nasıl entegre edebileceklerini uygulamalı örneklerle deneyimlemiştir.
-        </p>
-        <p>
-            Programın amacı, öğretmenlerin teknolojiyi pasif bir araç olarak değil, öğrenme süreçlerini
-            zenginleştiren aktif bir bileşen olarak kullanabilmelerini sağlamak ve bu deneyimi
-            okul geneline yayarak eğitim kalitesini artırmaktır.
-        </p>
-
-        <div class="hakkinda-highlights">
-            <div class="highlight-item">
-                <span class="highlight-number">5</span>
-                <span class="highlight-label">Gün Süren Eğitim</span>
-            </div>
-            <div class="highlight-item">
-                <span class="highlight-number">AI</span>
-                <span class="highlight-label">Araç Kullanımı</span>
-            </div>
-            <div class="highlight-item">
-                <span class="highlight-number">BİT</span>
-                <span class="highlight-label">Sınıf Entegrasyonu</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- KURS PROGRAMI -->
-    <section id="program" class="section alt-bg">
-    <div class="container">
-        <h2>Kurs Programı</h2>
-        <p class="section-intro">Integrating AI & ICT into Classroom kursu 5 gün sürmüştür. Günlük içerikler aşağıda özetlenmiştir.</p>
-
-        <div class="program-grid">
-
-            <div class="day-card">
-                <div class="day-card-image">
-                    <img src="etkinlik/gun1/gun1-kapak.jpg" alt="1. Gün">
-                </div>
-                <div class="day-card-body">
-                    <span class="day-badge">1. GÜN</span>
-                    <h3>Tanışma ve Yapay Zekâya Giriş</h3>
-                    <p>Katılımcı tanışması, kurs hedeflerinin paylaşılması ve eğitimde kullanılan güncel yapay zekâ araçlarına genel bakış.</p>
-                </div>
-            </div>
-
-            <div class="day-card">
-                <div class="day-card-image">
-                    <img src="etkinlik/gun2/gun2-kapak.jpg" alt="2. Gün">
-                </div>
-                <div class="day-card-body">
-                    <span class="day-badge">2. GÜN</span>
-                    <h3>AI Araçlarıyla Materyal Geliştirme</h3>
-                    <p>Yapay zekâ destekli ders materyali, görsel ve içerik üretim araçlarının uygulamalı kullanımı.</p>
-                </div>
-            </div>
-
-            <div class="day-card">
-    <div class="day-card-image">
-        <img src="etkinlik/gun3/gun3-kapak.jpg" alt="3. Gün">
-    </div>
-    <div class="day-card-body">
-        <span class="day-badge">3. GÜN</span>
-        <h3>Kataloniya Ulusal Sanat Müzesi (MNAC) Ziyareti</h3>
-        <p>Etkinlik: Visual Thinking Strategies (Görsel Düşünme Stratejileri) uygulaması.</p>
-    </div>
+<div class="hero">
+  <div class="eyebrow">
+    <span data-tr>Erasmus+ Okul Eğitimi Akreditasyonu Projesi</span>
+    <span data-en>Erasmus+ School Education Accreditation Project</span>
+  </div>
+  <h1>Integrating AI &amp; ICT into Classroom</h1>
+  <p>
+    <span data-tr>Akmeşe Ortaokulu | Kocaeli Ar-Ge Birimi Sunumu</span>
+    <span data-en>Akmeşe Secondary School | Kocaeli R&amp;D Unit Presentation</span>
+  </p>
 </div>
 
-            <div class="day-card">
-                <div class="day-card-image">
-                    <img src="etkinlik/gun4/gun4-kapak.jpg" alt="4. Gün">
-                </div>
-                <div class="day-card-body">
-                    <span class="day-badge">4. GÜN</span>
-                    <h3>BİT Entegrasyonu ve İyi Örnekler</h3>
-                    <p>Farklı ülkelerden katılımcılarla iyi uygulama örneklerinin paylaşılması ve karşılıklı geri bildirim.</p>
-                </div>
-            </div>
-
-            <div class="day-card">
-                <div class="day-card-image">
-                    <img src="etkinlik/gun5/gun5-kapak.jpg" alt="5. Gün">
-                </div>
-                <div class="day-card-body">
-                    <span class="day-badge">5. GÜN</span>
-                    <h3>Değerlendirme ve Sertifika Töreni</h3>
-                    <p>Kursun genel değerlendirmesi, kazanımların paylaşılması ve katılım sertifikalarının teslimi.</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-    </section>
-
-    <!-- GENEL GALERİ -->
-   <section id="galeri" class="section">
-    <div class="container">
-        <h2>Kurs Fotoğrafları</h2>
-        <p class="section-intro">Kurs sürecinden kareler.</p>
-        <div class="gallery-grid" id="kursGaleri">
-    <img src="kurs/foto1.jpg" alt="Kurs fotoğrafı 1">
-    <img src="kurs/foto2.jpg" alt="Kurs fotoğrafı 2">
-    <img src="kurs/foto3.jpg" alt="Kurs fotoğrafı 3">
-    <img src="kurs/foto4.jpg" alt="Kurs fotoğrafı 4">
-    <img src="kurs/foto5.jpg" alt="Kurs fotoğrafı 5">
-    <img src="kurs/foto6.jpg" alt="Kurs fotoğrafı 6">
-    <img src="kurs/foto7.jpg" alt="Kurs fotoğrafı 7">
-    <img src="kurs/foto8.jpg" alt="Kurs fotoğrafı 8">
-</div>
-</section>
-
-    <!-- 5 GÜNLÜK ETKİNLİK -->
-    <section id="etkinlik" class="section alt-bg">
-    <div class="container">
-        <h2>5 Günlük Etkinlik</h2>
-        <p class="section-intro">Etkinlik boyunca çekilen fotoğraflar günlere göre aşağıda listelenmiştir.</p>
-
-     <div class="etkinlik-gun">
-    <h3>1. Gün</h3>
-    <div class="gallery-grid">
-        <img src="etkinlik/gun1/foto1.jpg" alt="1. Gün fotoğraf 1">
-        <img src="etkinlik/gun1/foto2.jpg" alt="1. Gün fotoğraf 2">
-        <img src="etkinlik/gun1/foto3.jpg" alt="1. Gün fotoğraf 3">
-        <img src="etkinlik/gun1/foto4.jpg" alt="1. Gün fotoğraf 4">
-    </div>
-</div>
-
-        <div class="etkinlik-gun">
-            <h3>2. Gün</h3>
-            <div class="gallery-grid">
-                <img src="etkinlik/gun2/foto1.jpg" alt="2. Gün fotoğraf 1">
-                <img src="etkinlik/gun2/foto2.jpg" alt="2. Gün fotoğraf 2">
-                <img src="etkinlik/gun2/foto3.jpg" alt="2. Gün fotoğraf 3">
-            </div>
-        </div>
-
-        <div class="etkinlik-gun">
-    <h3>3. Gün</h3>
-    <div class="gallery-grid">
-        <img src="etkinlik/gun3/foto1.jpg" alt="3. Gün fotoğraf 1">
-        <img src="etkinlik/gun3/foto2.jpg" alt="3. Gün fotoğraf 2">
-        <img src="etkinlik/gun3/foto3.jpg" alt="3. Gün fotoğraf 3">
-        <img src="etkinlik/gun3/foto4.jpg" alt="3. Gün fotoğraf 4">
-        <img src="etkinlik/gun3/foto5.jpg" alt="3. Gün fotoğraf 5">
-    </div>
-</div>
-
-        <div class="etkinlik-gun">
-            <h3>4. Gün</h3>
-            <div class="gallery-grid">
-                <img src="etkinlik/gun4/foto1.jpg" alt="4. Gün fotoğraf 1">
-                <img src="etkinlik/gun4/foto2.jpg" alt="4. Gün fotoğraf 2">
-                <img src="etkinlik/gun4/foto3.jpg" alt="4. Gün fotoğraf 3">
-            </div>
-        </div>
-
-       <div class="etkinlik-gun">
-    <h3>5. Gün</h3>
-    <div class="gallery-grid">
-        <img src="etkinlik/gun5/foto1.jpg" alt="5. Gün fotoğraf 1">
-        <img src="etkinlik/gun5/foto2.jpg" alt="5. Gün fotoğraf 2">
-        <img src="etkinlik/gun5/foto3.jpg" alt="5. Gün fotoğraf 3">
-        <img src="etkinlik/gun5/foto4.jpg" alt="5. Gün fotoğraf 4">
-        <img src="etkinlik/gun5/foto5.jpg" alt="5. Gün fotoğraf 5">
-        <img src="etkinlik/gun5/foto6.jpg" alt="5. Gün fotoğraf 6">
-    </div>
-</div>
-</section>
-
-   <!-- İLETİŞİM / FOOTER -->
-    <footer id="iletisim" class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <h4>Akmeşe Ortaokulu</h4>
-                    <p>Integrating AI & ICT into Classroom Projesi</p>
-                </div>
-                <div>
-    <h4>İletişim</h4>
-    <p>E-posta: 708773@meb.k12.tr</p>
-    <p>E-posta: akmese9380@gmail.com</p>
-    <p>Telefon: 0546 201 20 69</p>
-    <p>Telefon: 0537 728 27 16</p>
-    <p>Adres: Akmeşe Atatürk Mah. Menderes Cd. No 36, İzmit 41310 Kocaeli</p>
-    <p>Web: <a href="https://akmeseortaokulu.meb.k12.tr/" target="_blank" style="color: inherit;">akmeseortaokulu.meb.k12.tr</a></p>
+<section id="hakkinda">
+  <h2><span data-tr>Kurs Hakkında</span><span data-en>About the Course</span></h2>
+  <div class="about-grid">
     <div>
+      <p data-tr><strong>"Integrating AI & ICT into Classroom"</strong> kursu, Akmeşe Ortaokulu öğretmenlerinin yapay zekâ araçlarını ve bilgi iletişim teknolojilerini (BİT) sınıf ortamına etkin biçimde entegre edebilmelerini hedefleyen 5 günlük yoğun bir eğitim programı olarak gerçekleştirilmiştir.</p>
+      <p data-en class="block"><strong>"Integrating AI & ICT into Classroom"</strong> was a 5-day intensive training programme designed to help Akmeşe Secondary School teachers effectively integrate artificial intelligence tools and information and communication technologies (ICT) into the classroom.</p>
 
-    <p>Instagram: <a href="https://www.instagram.com/secondarysch1/" target="_blank" style="color: inherit;">@secondarysch1</a></p>
-    <p>Facebook: <a href="https://www.facebook.com/groups/1275792728095882?locale=tr_TR" target="_blank" style="color: inherit;">Akmeşe Ortaokulu Grubu</a></p>
-</div>
-</div>
-                <div>
-                    <h4>Proje Bilgisi</h4>
-                    <p>Erasmus+ Okul Eğitimi Akreditasyonu Projesi</p>
-                    <p>Proje No: 2025-TR01-KA121-SCH-00340391</p>
-                    <p>Kocaeli İl Millî Eğitim Müdürlüğü</p>
-                </div>
-            </div>
-            <p class="footer-bottom">&copy; 2026 Akmeşe Ortaokulu. Tüm hakları saklıdır.</p>
-        </div>
-    </footer>
+      <p data-tr>Kurs kapsamında öğretmenler, güncel yapay zekâ araçlarını tanıma ve kullanma becerisi kazanmanın yanı sıra, bu araçları ders planlarına, materyal geliştirme süreçlerine ve sınıf içi etkinliklere nasıl entegre edebileceklerini uygulamalı örneklerle deneyimlemiştir.</p>
+      <p data-en class="block">Throughout the course, teachers not only gained the skills to recognise and use current AI tools, but also experienced hands-on examples of how to integrate these tools into lesson plans, material development processes, and classroom activities.</p>
 
-    <!-- LIGHTBOX PENCERESİ -->
-    <div class="lightbox-overlay" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose">&times;</button>
-        <img src="" alt="Büyük fotoğraf" id="lightboxImg">
+      <p data-tr>Programın amacı, öğretmenlerin teknolojiyi pasif bir araç olarak değil, öğrenme süreçlerini zenginleştiren aktif bir bileşen olarak kullanabilmelerini sağlamak ve bu deneyimi okul geneline yayarak eğitim kalitesini artırmaktır.</p>
+      <p data-en class="block">The programme's goal is to enable teachers to use technology not as a passive tool but as an active component that enriches learning processes, and to spread this experience across the whole school to raise the quality of education.</p>
     </div>
+    <div class="stats">
+      <div class="stat"><span data-tr>5 Gün Süren Eğitim</span><span data-en>5-Day Training</span></div>
+      <div class="stat"><span data-tr>AI Araç Kullanımı</span><span data-en>AI Tool Usage</span></div>
+      <div class="stat"><span data-tr>BİT Sınıf Entegrasyonu</span><span data-en>ICT Classroom Integration</span></div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script>
+<section id="program">
+  <h2><span data-tr>Kurs Programı</span><span data-en>Course Programme</span></h2>
+  <p>
+    <span data-tr>Integrating AI & ICT into Classroom kursu 5 gün sürmüştür. Günlük içerikler aşağıda özetlenmiştir.</span>
+    <span data-en>The Integrating AI & ICT into Classroom course lasted 5 days. Daily content is summarised below.</span>
+  </p>
+  <div class="program-grid">
+    <div class="day-card">
+      <img src="https://akmeseortaokulu.github.io/etkinlik/gun1/gun1-kapak.jpg" alt="1. Gün">
+      <div class="day-body">
+        <div class="day-tag"><span data-tr>1. GÜN</span><span data-en>DAY 1</span></div>
+        <h3><span data-tr>Tanışma ve Yapay Zekâya Giriş</span><span data-en>Introductions and Intro to AI</span></h3>
+        <p><span data-tr>Katılımcı tanışması, kurs hedeflerinin paylaşılması ve eğitimde kullanılan güncel yapay zekâ araçlarına genel bakış.</span><span data-en>Participant introductions, sharing the course objectives, and an overview of current AI tools used in education.</span></p>
+      </div>
+    </div>
+    <div class="day-card">
+      <img src="https://akmeseortaokulu.github.io/etkinlik/gun2/gun2-kapak.jpg" alt="2. Gün">
+      <div class="day-body">
+        <div class="day-tag"><span data-tr>2. GÜN</span><span data-en>DAY 2</span></div>
+        <h3><span data-tr>AI Araçlarıyla Materyal Geliştirme</span><span data-en>Developing Materials with AI Tools</span></h3>
+        <p><span data-tr>Yapay zekâ destekli ders materyali, görsel ve içerik üretim araçlarının uygulamalı kullanımı.</span><span data-en>Hands-on use of AI-assisted lesson materials, visuals, and content generation tools.</span></p>
+      </div>
+    </div>
+    <div class="day-card">
+      <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/gun3-kapak.jpg" alt="3. Gün">
+      <div class="day-body">
+        <div class="day-tag"><span data-tr>3. GÜN</span><span data-en>DAY 3</span></div>
+        <h3><span data-tr>Kataloniya Ulusal Sanat Müzesi (MNAC) Ziyareti</span><span data-en>Visit to the National Art Museum of Catalonia (MNAC)</span></h3>
+        <p><span data-tr>Etkinlik: Visual Thinking Strategies (Görsel Düşünme Stratejileri) uygulaması.</span><span data-en>Activity: a Visual Thinking Strategies workshop.</span></p>
+      </div>
+    </div>
+    <div class="day-card">
+      <img src="https://akmeseortaokulu.github.io/etkinlik/gun4/gun4-kapak.jpg" alt="4. Gün">
+      <div class="day-body">
+        <div class="day-tag"><span data-tr>4. GÜN</span><span data-en>DAY 4</span></div>
+        <h3><span data-tr>BİT Entegrasyonu ve İyi Örnekler</span><span data-en>ICT Integration and Good Practices</span></h3>
+        <p><span data-tr>Farklı ülkelerden katılımcılarla iyi uygulama örneklerinin paylaşılması ve karşılıklı geri bildirim.</span><span data-en>Sharing good practice examples with participants from different countries and mutual feedback.</span></p>
+      </div>
+    </div>
+    <div class="day-card">
+      <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/gun5-kapak.jpg" alt="5. Gün">
+      <div class="day-body">
+        <div class="day-tag"><span data-tr>5. GÜN</span><span data-en>DAY 5</span></div>
+        <h3><span data-tr>Değerlendirme ve Sertifika Töreni</span><span data-en>Evaluation and Certificate Ceremony</span></h3>
+        <p><span data-tr>Kursun genel değerlendirmesi, kazanımların paylaşılması ve katılım sertifikalarının teslimi.</span><span data-en>Overall course evaluation, sharing outcomes, and the presentation of participation certificates.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="galeri">
+  <h2><span data-tr>Kurs Fotoğrafları</span><span data-en>Course Photos</span></h2>
+  <p><span data-tr>Kurs sürecinden kareler.</span><span data-en>Moments from the course.</span></p>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto3.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto4.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto5.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto6.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto7.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/kurs/foto8.jpg" onclick="openModal(this.src)">
+  </div>
+</section>
+
+<section id="etkinlik" class="day-section">
+  <h2><span data-tr>5 Günlük Etkinlik</span><span data-en>5-Day Activity</span></h2>
+  <p><span data-tr>Etkinlik boyunca çekilen fotoğraflar günlere göre aşağıda listelenmiştir.</span><span data-en>Photos taken during the activity are listed below by day.</span></p>
+
+  <h3><span data-tr>1. Gün</span><span data-en>Day 1</span></h3>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun1/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun1/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun1/foto3.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun1/foto4.jpg" onclick="openModal(this.src)">
+  </div>
+
+  <h3><span data-tr>2. Gün</span><span data-en>Day 2</span></h3>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun2/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun2/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun2/foto3.jpg" onclick="openModal(this.src)">
+  </div>
+
+  <h3><span data-tr>3. Gün</span><span data-en>Day 3</span></h3>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/foto3.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/foto4.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun3/foto5.jpg" onclick="openModal(this.src)">
+  </div>
+
+  <h3><span data-tr>4. Gün</span><span data-en>Day 4</span></h3>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun4/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun4/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun4/foto3.jpg" onclick="openModal(this.src)">
+  </div>
+
+  <h3><span data-tr>5. Gün</span><span data-en>Day 5</span></h3>
+  <div class="photo-grid">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto1.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto2.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto3.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto4.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto5.jpg" onclick="openModal(this.src)">
+    <img src="https://akmeseortaokulu.github.io/etkinlik/gun5/foto6.jpg" onclick="openModal(this.src)">
+  </div>
+</section>
+
+<footer id="iletisim">
+  <div class="footer-grid">
+    <div>
+      <h4>Akmeşe Ortaokulu</h4>
+      <p><span data-tr>Integrating AI & ICT into Classroom Projesi</span><span data-en>Integrating AI & ICT into Classroom Project</span></p>
+    </div>
+    <div>
+      <h4><span data-tr>İletişim</span><span data-en>Contact</span></h4>
+      <p>E-posta: 708773@meb.k12.tr<br>E-posta: akmese9380@gmail.com</p>
+      <p>Tel: 0546 201 20 69<br>Tel: 0537 728 27 16</p>
+      <p><span data-tr>Adres: Akmeşe Atatürk Mah. Menderes Cd. No 36, İzmit 41310 Kocaeli</span><span data-en>Address: Akmeşe Atatürk District, Menderes St. No 36, İzmit 41310 Kocaeli, Türkiye</span></p>
+      <p>Web: <a href="https://akmeseortaokulu.meb.k12.tr/" target="_blank">akmeseortaokulu.meb.k12.tr</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/secondarysch1/" target="_blank">@secondarysch1</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/groups/1275792728095882?locale=tr_TR" target="_blank"><span data-tr>Akmeşe Ortaokulu Grubu</span><span data-en>Akmeşe Ortaokulu Group</span></a></p>
+    </div>
+    <div>
+      <h4><span data-tr>Proje Bilgisi</span><span data-en>Project Info</span></h4>
+      <p><span data-tr>Erasmus+ Okul Eğitimi Akreditasyonu Projesi</span><span data-en>Erasmus+ School Education Accreditation Project</span></p>
+      <p><span data-tr>Proje No:</span><span data-en>Project No:</span> 2025-TR01-KA121-SCH-00340391</p>
+      <p><span data-tr>Kocaeli İl Millî Eğitim Müdürlüğü</span><span data-en>Kocaeli Provincial Directorate of National Education</span></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Akmeşe Ortaokulu. <span data-tr>Tüm hakları saklıdır.</span><span data-en>All rights reserved.</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <button class="modal-close" onclick="closeModal(event)">&times;</button>
+  <img id="modal-img" src="" alt="">
+</div>
+
+<script>
+function setLang(lang){
+  document.documentElement.classList.toggle('lang-en', lang === 'en');
+  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.documentElement.lang = lang;
+  try{ localStorage.setItem('site-lang', lang); }catch(e){}
+}
+(function(){
+  var saved = 'tr';
+  try{ saved = localStorage.getItem('site-lang') || 'tr'; }catch(e){}
+  setLang(saved);
+})();
+function openModal(src){
+  document.getElementById('modal-img').src = src;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){
+  if(e.target.id === 'modal' || e.target.classList.contains('modal-close')){
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+</script>
+
 </body>
 </html>
